@@ -16,6 +16,14 @@
   }
 }
 
+@layer base {
+  body {
+    @apply font-sans bg-[#ECFDF5] text-slate-600
+    dark:bg-[#0F1016] dark:text-slate-400
+    leading-relaxed antialiased;
+  }
+}
+
 @layer components {
   .section-heading {
     @apply font-heading text-[24px] sm:text-[30px]
@@ -24,8 +32,8 @@
   }
 
   .section-text {
-    @apply max-w-2xl text-[12px] sm:text-[14px]
-    leading-relaxed text-slate-600 dark:text-slate-400
+    @apply mx-auto max-w-2xl text-[12px] sm:text-[14px]
+    leading-relaxed text-slate-600 dark:text-slate-400;
   }
 
   .custom-btn {
