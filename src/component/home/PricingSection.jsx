@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const PricingSection = () => {
   return (
-    <section className="py-8 sm:py-14 lg:py-16">
+    <section className="my-15">
       <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center mb-6 sm:mb-10">

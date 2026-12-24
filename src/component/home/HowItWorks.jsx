@@ -33,7 +33,7 @@ const steps = [
 
 export default function HowItWorksZigZag() {
   return (
-    <section className="my-12 px-4">
+    <section className="my-15">
       <div className="mx-auto max-w-5xl">
         {/* Heading */}
         <div className="mb-12 text-center">
@@ -64,7 +64,7 @@ export default function HowItWorksZigZag() {
                 }`}
               >
                 {/* Step Number */}
-                <div className="absolute left-5 z-10 flex h-13 w-13 -translate-x-1/2 items-center justify-center rounded-full bg-[#059669] text-xs font-semibold text-white whitespace-nowrap ring-4 ring-[#ECFDF5] md:left-1/2  dark:ring-[#0F1016]">
+                <div className="absolute left-5 z-10 flex h-13 w-13 -translate-x-1/2 items-center justify-center rounded-full bg-[#059669] text-xs font-semibold text-white whitespace-nowrap ring-4 ring-[#ECFDF5] md:left-1/2 dark:text-[#0F1016] dark:ring-[#0F1016]">
                   {step.id}
                 </div>
 

@@ -8,10 +8,10 @@ import {
 
 const AboutOverviewSection = () => {
   return (
-    <section className="my-10">
+    <section className="my-15">
       <div className="mx-auto max-w-7xl">
         {/* Top Heading & Short Description */}
-        <div className="mb-10 text-center">
+        <div className="mb-7 text-center">
           <h2 className="section-heading">
             MentorLagbe{" "}
             <span className="text-[#059669] dark:text-[#34D399]">Overview</span>

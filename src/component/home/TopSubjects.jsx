@@ -38,7 +38,7 @@ const subjects = [
 
 const TopSubjects = () => {
   return (
-    <section className="my-16">
+    <section className="my-15">
       <div className="max-w-7xl mx-auto">
         {/* Section Heading */}
         <div className="text-center mb-12">

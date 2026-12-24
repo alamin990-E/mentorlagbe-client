@@ -30,7 +30,7 @@ const StatisticsBlock = ({ className = "" }) => (
 
 const HeroSection = () => {
   return (
-    <section className="my-10">
+    <section className="my-15">
       <div className="mx-auto max-w-7xl rounded-3xl border border-[#E2E8F0] bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10 md:px-10 lg:px-12 lg:py-12 dark:border-[#343A46] dark:bg-[#1E222A]">
         <div className="flex flex-col items-center gap-7 md:grid md:grid-cols-2 md:items-center md:gap-6 lg:gap-12 xl:gap-14">
           {/* Left Content */}
