@@ -12,7 +12,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Browse Tuitions", href: "/tuitions" },
   { name: "Pricing", href: "/pricing" },
-  { name: "About", href: "/#how-it-works" },
+  { name: "About", href: "/about" },
 ];
 
 const Navbar = () => {
