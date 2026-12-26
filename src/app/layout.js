@@ -1,9 +1,11 @@
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/component/shared/Navbar";
+
 import ThemeProvider from "@/component/shared/ThemeProvider";
-import Footer from "@/component/shared/Footer";
+
 import { Toaster } from "react-hot-toast";
+import Shell from "@/component/shared/Shell";
+
 
 const inter = Inter({
   variable: "--font-inter",
@@ -28,14 +30,12 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${plusJakartaSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-     <body className="min-h-full flex flex-col bg-[#ECFDF5] dark:bg-[#0F1016]">
-  <ThemeProvider>
-    <Navbar />
-    <main className="px-4 flex-1">{children}</main>
-    <Footer />
-    <Toaster position="top-right" />
-  </ThemeProvider>
-</body>
+      <body className="min-h-full flex flex-col bg-[#ECFDF5] dark:bg-[#0F1016]">
+        <ThemeProvider>
+         <Shell>{children}</Shell>
+          <Toaster position="top-right" />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

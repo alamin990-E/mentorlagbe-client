@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FiChevronDown, FiLogOut, FiUser } from "react-icons/fi";
+import { FiChevronDown, FiLogOut, FiUser, FiGrid } from "react-icons/fi";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
@@ -68,18 +68,31 @@ const UserDropdown = (props) => {
             <p className="w-full truncate text-sm font-bold text-slate-900 dark:text-white">
               {user?.name}
             </p>
+
+            <p className="my-1.5 w-full truncate text-xs text-slate-500 dark:text-slate-400">
+              {user?.email}
+            </p>
+
             {user?.role && (
               <span className="my-1.5 inline-flex items-center rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold capitalize text-[#059669] dark:bg-[#14201C] dark:text-[#34D399]">
                 {user.role}
               </span>
             )}
-            <p className="w-full truncate text-xs text-slate-500 dark:text-slate-400">
-              {user?.email}
-            </p>
           </div>
         </li>
 
         <div className="my-1.5 h-px bg-[#E2E8F0] dark:bg-[#26372F]"></div>
+
+        {/* Dashboard Link */}
+        <li>
+          <Link
+            href={`/dashboard/${user?.role}`}
+            className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-[#ECFDF5] hover:text-[#047857] dark:text-slate-200 dark:hover:bg-[#14201C] dark:hover:text-[#34D399]"
+          >
+            <FiGrid className="size-4" />
+            <span>Dashboard</span>
+          </Link>
+        </li>
 
         {/* Profile Link */}
         <li>

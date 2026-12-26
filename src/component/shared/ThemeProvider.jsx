@@ -8,6 +8,7 @@ const ThemeProvider = ({ children }) => {
       attribute="class"
       defaultTheme="light"
       enableSystem={false}
+      disableTransitionOnChange
     >
       {children}
     </NextThemesProvider>
