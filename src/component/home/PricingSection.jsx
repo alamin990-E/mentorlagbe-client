@@ -63,7 +63,7 @@ const PricingSection = () => {
             </div>
 
             <Link
-              href="/sign-up"
+              href="/pricing"
               className="custom-btn btn-outline-custom px-3 sm:px-6 py-2 sm:py-3 mt-5 sm:mt-7 w-full text-center text-sm sm:text-base dark:bg-[#14201C] dark:text-[#34D399] dark:hover:bg-[#1E3028]"
             >
               Current Plan
