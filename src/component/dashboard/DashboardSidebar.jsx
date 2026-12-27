@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { GraduationCap } from "lucide-react";
 import {
@@ -65,12 +66,7 @@ const DashboardSidebar = ({ user, isOpen, onClose }) => {
   const role = (user?.role || "student").toLowerCase();
   const items = MENUS[role] || MENUS.student;
 
-  const initials = (user?.name || "U")
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  const initials = (user?.name || "U").trim().slice(0, 2).toUpperCase();
 
   const handleSignOut = async () => {
     try {
@@ -124,11 +120,23 @@ const DashboardSidebar = ({ user, isOpen, onClose }) => {
           </button>
         </div>
 
+        {/* User Profile */}
         <div className="flex flex-col gap-2 border-b border-emerald-200 p-3.5 sm:p-4 dark:border-[#26372F]">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ECFDF5] text-xs font-bold text-[#059669] sm:h-10 sm:w-10 sm:text-sm dark:bg-[#14201C] dark:text-[#34D399]">
-              {initials}
-            </div>
+            {user?.image ? (
+              <Image
+                src={user.image}
+                alt="Profile"
+                width={40}
+                height={40}
+                className="h-9 w-9 shrink-0 rounded-full object-cover sm:h-10 sm:w-10"
+              />
+            ) : (
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ECFDF5] text-xs font-bold text-[#059669] sm:h-10 sm:w-10 sm:text-sm dark:bg-[#14201C] dark:text-[#34D399]">
+                {initials}
+              </div>
+            )}
+
             <p className="min-w-0 truncate text-sm font-semibold text-slate-900 dark:text-white">
               {user?.name || "User"}
             </p>
@@ -139,10 +147,12 @@ const DashboardSidebar = ({ user, isOpen, onClose }) => {
           </span>
         </div>
 
+        {/* Navigation */}
         <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {items.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
+
             return (
               <Link
                 key={item.href}
@@ -175,7 +185,7 @@ const DashboardSidebar = ({ user, isOpen, onClose }) => {
               }`}
             >
               <FiUser className="size-4 shrink-0" />
-              <span className="truncate">Update Profile</span>
+              <span className="truncate">My Profile</span>
             </Link>
 
             <Link
@@ -191,6 +201,7 @@ const DashboardSidebar = ({ user, isOpen, onClose }) => {
           </div>
         </nav>
 
+        {/* Sign Out */}
         <div className="mt-auto border-t border-emerald-200 px-3 pt-3 pb-14 dark:border-[#26372F]">
           <button
             type="button"
