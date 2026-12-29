@@ -1,4 +1,4 @@
-import ProfielForm from "@/component/shared/ProfileForm";
+import ProfielForm from "@/component/myProfile/ProfileForm";
 import React from "react";
 export const instant = false;
 

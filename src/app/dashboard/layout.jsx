@@ -43,7 +43,7 @@ const DashboardLayout = ({ children }) => {
   const dashboardTitle = getDashboardTitle(pathname, session.user.role);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-[#0B0D12]">
+    <div className="flex min-h-screen bg-[#ECFDF5] dark:bg-[#0F1016]">
       {isSidebarOpen && (
         <DashboardSidebar
           user={session.user}
