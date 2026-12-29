@@ -3,9 +3,10 @@ import "./globals.css";
 
 import ThemeProvider from "@/component/shared/ThemeProvider";
 
+
 import { Toaster } from "react-hot-toast";
 import Shell from "@/component/shared/Shell";
-
+import { UserProvider } from "@/context/UserContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -32,8 +33,10 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-[#ECFDF5] dark:bg-[#0F1016]">
         <ThemeProvider>
-         <Shell>{children}</Shell>
-          <Toaster position="top-right" />
+          <UserProvider>
+            <Shell>{children}</Shell>
+            <Toaster position="top-right" />
+          </UserProvider>
         </ThemeProvider>
       </body>
     </html>

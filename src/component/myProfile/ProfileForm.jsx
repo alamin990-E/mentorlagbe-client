@@ -1,8 +1,6 @@
-
 "use client";
 
 import React, { useState } from "react";
-import { authClient } from "@/lib/auth-client";
 import {
   FiShield,
   FiCreditCard,
@@ -13,49 +11,11 @@ import {
 import Image from "next/image";
 import EditProfileModal from "./EditProfileModal";
 
-const ProfielForm = () => {
-  const { data: session } = authClient.useSession();
-
+const ProfielForm = ({ user }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [profile, setProfile] = useState(user);
 
-  const user = session?.user;
-  const profileData = profile || user;
-
-  // Get User Profile
-  const handleEditProfile = async () => {
-    if (!user?.id || loading) return;
-
-    setLoading(true);
-
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/users/${user.id}`,
-        {
-          cache: "no-store",
-        }
-      );
-
-      const result = await res.json();
-
-      if (!res.ok || !result.success) {
-        throw new Error(result.message || "Failed to fetch profile!");
-      }
-
-      setProfile({
-        ...user,
-        ...result.user,
-        id: user.id,
-      });
-
-      setIsModalOpen(true);
-    } catch (error) {
-      console.error("Profile fetch error:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const profileData = profile;
 
   return (
     <section className="mx-auto w-full max-w-6xl space-y-8">
@@ -63,7 +23,9 @@ const ProfielForm = () => {
       <div className="text-center">
         <h1 className="section-heading">
           Account{" "}
-          <span className="text-[#059669] dark:text-[#34D399]">Profile</span>
+          <span className="text-[#059669] dark:text-[#34D399]">
+            Profile
+          </span>
         </h1>
 
         <p className="section-text mt-2">
@@ -142,64 +104,65 @@ const ProfielForm = () => {
 
         {/* Right Profile Card */}
         <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 dark:border-[#343A46] dark:bg-[#1E222A] md:p-8 lg:col-span-2">
-          <div className="mb-6 border-b border-[#E2E8F0] pb-5 dark:border-[#343A46]">
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
-              Personal Information
-            </h2>
+  <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 text-left dark:border-[#343A46] dark:bg-[#1E222A] md:p-8 lg:col-span-2">
+  <div className="mb-6 border-b border-[#E2E8F0] pb-5 dark:border-[#343A46]">
+    <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+      Personal Information
+    </h2>
 
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Your contact information and academic background.
-            </p>
-          </div>
+    <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      Your contact information and academic background.
+    </p>
+  </div>
 
-          <div className="space-y-6">
-            {/* Phone Number */}
-            <div>
-              <p className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-                <FiPhone className="text-[#059669]" size={17} />
-                Phone Number
-              </p>
+  <div className="space-y-6">
+    {/* Phone Number */}
+    <div>
+      <p className="mb-2 flex items-center justify-start gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+        <FiPhone className="text-[#059669]" size={17} />
+        Phone Number
+      </p>
 
-              {profileData?.phone ? (
-                <p className="text-base font-semibold text-slate-900 dark:text-white">
-                  {profileData.phone}
-                </p>
-              ) : (
-                <p className="text-sm italic text-[#059669] dark:text-[#34D399]">
-                  Add your number from Edit Profile
-                </p>
-              )}
-            </div>
+      {profileData?.phone ? (
+        <p className="text-base font-semibold text-slate-900 dark:text-white">
+          {profileData.phone}
+        </p>
+      ) : (
+        <p className="text-sm italic text-[#059669] dark:text-[#34D399]">
+          Add your number from Edit Profile
+        </p>
+      )}
+    </div>
 
-            {/* Bio */}
-            <div>
-              <p className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-                <FiFileText className="text-[#059669]" size={17} />
-                Bio / Academic Background
-              </p>
+    {/* Bio */}
+    <div>
+      <p className="mb-2 flex items-center justify-start gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+        <FiFileText className="text-[#059669]" size={17} />
+        Bio / Academic Background
+      </p>
 
-              {profileData?.bio ? (
-                <p className="whitespace-pre-wrap text-base leading-7 text-slate-700 dark:text-slate-200">
-                  {profileData.bio}
-                </p>
-              ) : (
-                <p className="text-sm italic text-[#059669] dark:text-[#34D399]">
-                  Add your bio from Edit Profile
-                </p>
-              )}
-            </div>
-          </div>
+      {profileData?.bio ? (
+        <p className="whitespace-pre-wrap text-base leading-7 text-slate-700 dark:text-slate-200">
+          {profileData.bio}
+        </p>
+      ) : (
+        <p className="text-sm italic text-[#059669] dark:text-[#34D399]">
+          Add your bio from Edit Profile
+        </p>
+      )}
+    </div>
+  </div>
+</div>
 
           {/* Edit Button */}
           <div className="mt-6 flex justify-end border-t border-[#E2E8F0] pt-5 dark:border-[#343A46]">
             <button
               type="button"
-              onClick={handleEditProfile}
-              disabled={loading}
-              className="custom-btn btn-original flex items-center gap-2 px-6 py-3 disabled:opacity-60"
+              onClick={() => setIsModalOpen(true)}
+              className="custom-btn btn-original flex items-center gap-2 px-6 py-3"
             >
               <FiEdit size={18} />
-              {loading ? "Loading..." : "Edit Profile"}
+              Edit Profile
             </button>
           </div>
         </div>

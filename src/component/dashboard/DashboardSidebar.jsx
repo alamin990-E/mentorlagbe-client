@@ -20,6 +20,7 @@ import {
 } from "react-icons/fi";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+import { useUser } from "@/context/UserContext";
 
 const MENUS = {
   student: [
@@ -60,9 +61,17 @@ const MENUS = {
   ],
 };
 
-const DashboardSidebar = ({ user, isOpen, onClose }) => {
+const DashboardSidebar = ({ user: sessionUser, isOpen, onClose }) => {
   const pathname = usePathname();
   const router = useRouter();
+
+  const { updatedUser, setUpdatedUser } = useUser();
+
+  const user =
+    updatedUser && updatedUser.email === sessionUser?.email
+      ? { ...sessionUser, ...updatedUser }
+      : sessionUser;
+
   const role = (user?.role || "student").toLowerCase();
   const items = MENUS[role] || MENUS.student;
 
@@ -70,9 +79,18 @@ const DashboardSidebar = ({ user, isOpen, onClose }) => {
 
   const handleSignOut = async () => {
     try {
-      await authClient.signOut();
-      toast.success("Signed out");
-      router.replace("/sign-in");
+      await authClient.signOut({
+        fetchOptions: {
+          onSuccess: () => {
+            setUpdatedUser(null);
+            toast.success("Signed out");
+            router.replace("/sign-in");
+          },
+          onError: () => {
+            toast.error("Sign out failed");
+          },
+        },
+      });
     } catch {
       toast.error("Sign out failed");
     }

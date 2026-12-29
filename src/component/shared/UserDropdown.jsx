@@ -7,13 +7,23 @@ import { FiChevronDown, FiLogOut, FiUser, FiGrid } from "react-icons/fi";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
+import { useUser } from "@/context/UserContext";
 
 const UserDropdown = (props) => {
   const router = useRouter();
-  const user = props.user;
-  const [imgError, setImgError] = useState(false);
 
-  // if no image show two letter of name
+  const { updatedUser, setUpdatedUser } = useUser();
+
+  const user =
+    updatedUser && updatedUser.email === props.user?.email
+      ? { ...props.user, ...updatedUser }
+      : props.user;
+
+  const [failedImage, setFailedImage] = useState(null);
+
+  const imgError = failedImage === user?.image;
+
+  // If no image, show two letters of name
   const initials = user?.name
     ? user.name.trim().slice(0, 2).toUpperCase()
     : "U";
@@ -22,6 +32,7 @@ const UserDropdown = (props) => {
     await authClient.signOut({
       fetchOptions: {
         onSuccess: () => {
+          setUpdatedUser(null);
           toast.success("Logged out successfully!");
           router.push("/");
           router.refresh();
@@ -47,7 +58,7 @@ const UserDropdown = (props) => {
                 width={36}
                 height={36}
                 referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
+                onError={() => setFailedImage(user.image)}
                 className="size-full object-cover"
               />
             ) : (
@@ -55,6 +66,7 @@ const UserDropdown = (props) => {
             )}
           </div>
         </div>
+
         <FiChevronDown className="size-4 text-[#047857] dark:text-[#34D399]" />
       </div>
 
