@@ -3,12 +3,15 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 
 const PostTuitionForm = () => {
   const [mode, setMode] = useState("Online");
   const [fileName, setFileName] = useState("");
   const [previewUrl, setPreviewUrl] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const { data: session, isPending } = authClient.useSession();
 
   const surfaceStyle =
     "border border-[#E2E8F0] bg-white dark:border-[#343A46] dark:bg-[#1E222A]";
@@ -42,7 +45,7 @@ const PostTuitionForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (loading) return;
+    if (loading || isPending || !session?.user) return;
 
     const form = e.currentTarget;
     setLoading(true);
@@ -111,20 +114,27 @@ const PostTuitionForm = () => {
         <h1 className="section-heading">
           Post a <span className="text-[#059669]">Tuition</span>
         </h1>
+
         <p className="section-text mt-1">
           Create a tuition batch or 1-on-1 mentorship listing. New posts start
           as pending admin approval.
         </p>
       </div>
 
-      <div className={`relative w-full overflow-hidden rounded-xl shadow-sm ${surfaceStyle}`}>
-        <form onSubmit={handleSubmit} className="space-y-6 p-4 sm:p-6 md:p-8">
+      <div
+        className={`relative w-full overflow-hidden rounded-xl shadow-sm ${surfaceStyle}`}
+      >
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-6 p-4 sm:p-6 md:p-8"
+        >
           <div className="space-y-5">
             <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
               <div className="min-w-0">
                 <label htmlFor="subject" className={labelStyle}>
                   Subject {requiredStar}
                 </label>
+
                 <select
                   id="subject"
                   name="subject"
@@ -132,8 +142,17 @@ const PostTuitionForm = () => {
                   className={inputStyle}
                   required
                 >
-                  {["Mathematics", "Physics", "Chemistry", "English", "Programming", "IELTS"].map((item) => (
-                    <option key={item} value={item}>{item}</option>
+                  {[
+                    "Mathematics",
+                    "Physics",
+                    "Chemistry",
+                    "English",
+                    "Programming",
+                    "IELTS",
+                  ].map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
                   ))}
                 </select>
               </div>
@@ -142,6 +161,7 @@ const PostTuitionForm = () => {
                 <label htmlFor="classLevel" className={labelStyle}>
                   Class Level {requiredStar}
                 </label>
+
                 <select
                   id="classLevel"
                   name="classLevel"
@@ -149,8 +169,16 @@ const PostTuitionForm = () => {
                   className={inputStyle}
                   required
                 >
-                  {["Class 6-8", "Class 9-10", "HSC", "University", "Professional"].map((item) => (
-                    <option key={item} value={item}>{item}</option>
+                  {[
+                    "Class 6-8",
+                    "Class 9-10",
+                    "HSC",
+                    "University",
+                    "Professional",
+                  ].map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
                   ))}
                 </select>
               </div>
@@ -160,6 +188,7 @@ const PostTuitionForm = () => {
               <label htmlFor="title" className={labelStyle}>
                 Tuition Title {requiredStar}
               </label>
+
               <input
                 id="title"
                 name="title"
@@ -173,7 +202,9 @@ const PostTuitionForm = () => {
 
           <div className="space-y-5 border-t border-dashed border-[#E2E8F0] pt-6 dark:border-[#343A46]">
             <div className="min-w-0">
-              <span className={labelStyle}>Tuition Mode {requiredStar}</span>
+              <span className={labelStyle}>
+                Tuition Mode {requiredStar}
+              </span>
 
               <div className="inline-flex w-full flex-col gap-2 rounded-xl bg-[#ECFDF5]/60 p-1.5 dark:bg-[#161920] sm:w-auto sm:flex-row">
                 {["Online", "Offline"].map((item) => (
@@ -193,6 +224,7 @@ const PostTuitionForm = () => {
                       onChange={(e) => setMode(e.target.value)}
                       className="sr-only"
                     />
+
                     <span>
                       {item === "Online"
                         ? "Online (Zoom / Meet)"
@@ -208,10 +240,12 @@ const PostTuitionForm = () => {
                 <label htmlFor="monthlyFee" className={labelStyle}>
                   Monthly Fee ($ USD) {requiredStar}
                 </label>
+
                 <div className="relative">
                   <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 dark:text-slate-500">
                     $
                   </span>
+
                   <input
                     id="monthlyFee"
                     name="monthlyFee"
@@ -228,6 +262,7 @@ const PostTuitionForm = () => {
                 <label htmlFor="daysPerWeek" className={labelStyle}>
                   Days Per Week {requiredStar}
                 </label>
+
                 <select
                   id="daysPerWeek"
                   name="daysPerWeek"
@@ -249,6 +284,7 @@ const PostTuitionForm = () => {
                 <label htmlFor="location" className={labelStyle}>
                   Location {requiredStar}
                 </label>
+
                 <input
                   id="location"
                   name="location"
@@ -274,6 +310,7 @@ const PostTuitionForm = () => {
                     className="shrink-0 cursor-pointer bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#047857]"
                   >
                     Choose File
+
                     <input
                       id="bannerImage"
                       name="bannerImage"
@@ -327,6 +364,7 @@ const PostTuitionForm = () => {
               <label htmlFor="description" className={labelStyle}>
                 Tuition Description {requiredStar}
               </label>
+
               <textarea
                 id="description"
                 name="description"
@@ -334,6 +372,39 @@ const PostTuitionForm = () => {
                 placeholder="Describe what students will learn, your teaching methodology, prerequisites..."
                 className={inputStyle}
                 required
+              />
+            </div>
+          </div>
+
+          {/* User Name and User Email */}
+          <div className="grid grid-cols-1 gap-4 border-t border-dashed border-[#E2E8F0] pt-6 dark:border-[#343A46] sm:gap-5 md:grid-cols-2">
+            <div className="min-w-0">
+              <label htmlFor="tutorName" className={labelStyle}>
+                User Name
+              </label>
+
+              <input
+                id="tutorName"
+                name="tutorName"
+                type="text"
+                value={session?.user?.name || ""}
+                className={`${inputStyle} cursor-not-allowed`}
+                readOnly
+              />
+            </div>
+
+            <div className="min-w-0">
+              <label htmlFor="tutorEmail" className={labelStyle}>
+                User Email
+              </label>
+
+              <input
+                id="tutorEmail"
+                name="tutorEmail"
+                type="email"
+                value={session?.user?.email || ""}
+                className={`${inputStyle} cursor-not-allowed`}
+                readOnly
               />
             </div>
           </div>
@@ -346,7 +417,7 @@ const PostTuitionForm = () => {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || isPending || !session?.user}
               className="custom-btn btn-original inline-flex w-full items-center justify-center rounded-lg bg-[#059669] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#047857] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:shrink-0"
             >
               {loading ? "Posting..." : "Post Tuition"}
